@@ -1,0 +1,37 @@
+---
+import '../styles/site.css';
+import { publicPath } from '../lib/paths.mjs';
+interface Props { title?: string; description?: string }
+const { title, description = 'A graphic designer building identities, illustrations and playful visual worlds.' } = Astro.props;
+const url = (path: string) => publicPath(path, import.meta.env.BASE_URL);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#252928" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} — Farzan Shiati Balasbaneh` : 'Farzan Shiati Balasbaneh — Graphic Designer'}</title>
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    {import.meta.env.PROD && import.meta.env.SITE !== 'http://localhost:4321' && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="topbar page-wrap">
+      <a class="wordmark" href={url('/')} aria-label="Farzan — home"><span class="mark">F<span>.</span></span><span class="wordmark-text">FARZAN / <span>VISUAL DESIGNER</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href={url('/work/')} aria-current={Astro.url.pathname.includes('/work/') ? 'page' : undefined}>Work</a>
+        <a href={url('/about/')} aria-current={Astro.url.pathname.includes('/about/') ? 'page' : undefined}>About</a>
+        <a href={url('/cv/Faarzan-CV-1405.pdf')} target="_blank" rel="noopener" aria-label="Open Farzan's CV as a PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="content" class="page-wrap"><slot /></main>
+    <footer class="footer page-wrap">
+      <span>© Farzan Shiati Balasbaneh</span>
+      <span>DESIGNED TO BE CURIOUS <span aria-hidden="true">✳</span></span>
+      <a href="https://govachocom.vercel.app/team/">Govacho Studio ↗</a>
+    </footer>
+  </body>
+</html>

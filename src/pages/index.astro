@@ -1,0 +1,62 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { publicPath } from '../lib/paths.mjs';
+
+const bio = await getEntry('profile', 'bio');
+if (!bio) throw new Error('Missing profile/bio.md');
+const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const featured = works.find((entry) => entry.data.featured);
+const url = (path: string) => publicPath(path, import.meta.env.BASE_URL);
+---
+<Base>
+  <div class="folio-meta"><span>PORTFOLIO <span class="quiet">/</span> EST. IN CURIOSITY</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+  <div class="bento home-grid">
+    <Tile label="00 / INTRODUCTION" class="hero">
+      <div class="hero-inner">
+        <p class="hero-overline">GRAPHIC DESIGNER <span class="asterisk" aria-hidden="true">✳</span> GOVACHO CO-FOUNDER</p>
+        <h1>Farzan <em>Shiati</em><span class="surname">Balasbaneh<span class="name-dot">.</span></span></h1>
+        <p class="hero-subtitle" lang="fa" dir="rtl">فرزان شیعتی بلسینه</p>
+        <p class="hero-copy">{bio.data.intro}</p>
+        <a class="action-link" href={url('/work/')}>Explore selected work <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-corner" aria-hidden="true">F<span>✳</span></div>
+    </Tile>
+
+    <Tile label="01 / THE HUMAN" tone="cream" class="portrait">
+      <div class="portrait-frame"><img src={url('/portrait.webp')} width="248" height="359" alt="Black and white portrait of Farzan, with the graphic mark from his résumé" /></div>
+      <span class="portrait-caption">HELLO, I’M FARZAN <span aria-hidden="true">↗</span></span>
+    </Tile>
+
+    {featured && <Tile label="02 / FIRST LOOK" href={url('/work/')} tone="orange" class="feature">
+      <div class="feature-art"><img src={url(featured.data.image)} width="1019" height="1336" loading="lazy" alt={featured.data.imageAlt} /></div>
+      <div class="feature-text"><span class="eyebrow">A PAGE FROM MY WORLD</span><h2>{featured.data.title}</h2><p>{featured.data.description}</p></div>
+    </Tile>}
+
+    <Tile label="03 / HOW I THINK" tone="mint" class="manifesto">
+      <div class="manifesto-art" aria-hidden="true"><span class="dash-orbit"></span><span class="orbit-text">A LITTLE<br />OUT OF<br />THE BOX.</span><span class="orbit-star">✳</span></div>
+      <h2>Make it<br />feel <em>alive.</em></h2>
+      <p>Brand identities, motion-minded graphics, and the details that make a world feel lived in.</p>
+    </Tile>
+
+    <Tile label="04 / THE STUDIO" href="https://govachocom.vercel.app/team/" tone="brown" class="studio" external>
+      <span class="studio-kicker">SMALL WORLDS. BIG IDEAS.</span>
+      <div class="studio-mid"><span class="studio-logotype">govacho<span>®</span></span><img src={url('/pixel.webp')} alt="" width="243" height="131" loading="lazy" /></div>
+      <p>Co-founder & graphic designer at an independent game studio.</p>
+    </Tile>
+
+    <Tile label="05 / THE PERSON" href={url('/about/')} tone="dark" class="about-teaser">
+      <span class="drawn-star" aria-hidden="true">✱</span>
+      <h2>A little<br />about <em>me.</em></h2>
+      <p>Get to know the person behind the pixels.</p>
+    </Tile>
+
+    <Tile label="06 / ONE PAGE" href={url('/cv/Faarzan-CV-1405.pdf')} tone="cream" class="resume" external>
+      <span class="resume-art" aria-hidden="true">F<span>↗</span></span>
+      <h2>My résumé,<br />in full color.</h2>
+      <p>Open the original graphic CV (PDF).</p>
+    </Tile>
+  </div>
+  <div class="endnote"><span>01 — A PORTFOLIO IN PROGRESS</span><span>MORE PROJECTS TO COME <span aria-hidden="true">✳</span></span></div>
+</Base>

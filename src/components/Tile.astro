@@ -1,0 +1,16 @@
+---
+interface Props {
+  href?: string;
+  label: string;
+  tone?: 'orange' | 'mint' | 'cream' | 'brown' | 'dark';
+  class?: string;
+  external?: boolean;
+}
+const { href, label, tone = 'dark', class: className = '', external = false } = Astro.props;
+const Tag = href ? 'a' : 'section';
+---
+<Tag class:list={['tile', `tile--${tone}`, className, href && 'tile--link']} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <span class="tile-label"><span class="label-dot" aria-hidden="true"></span>{label}</span>
+  <slot />
+  {href && <span class="tile-arrow" aria-hidden="true">↗</span>}
+</Tag>
